@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#312e81" />
+  <meta name="application-name" content="Sivasakthi Powerloom" />
+  <meta name="apple-mobile-web-app-title" content="Sivasakthi Powerloom" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Sivasakthi Powerloom — Loom Ledger &amp; Delivery Note</title>
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%231e1b4b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='26' fill='url(%23g)'/%3E%3Cg stroke='%23f59e0b' stroke-width='6' stroke-linecap='round' opacity='0.95'%3E%3Cline x1='30' y1='26' x2='30' y2='102'/%3E%3Cline x1='48' y1='26' x2='48' y2='102'/%3E%3Cline x1='80' y1='26' x2='80' y2='102'/%3E%3Cline x1='98' y1='26' x2='98' y2='102'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='6' stroke-linecap='round'%3E%3Cline x1='22' y1='42' x2='106' y2='42'/%3E%3Cline x1='22' y1='64' x2='106' y2='64'/%3E%3Cline x1='22' y1='86' x2='106' y2='86'/%3E%3C/g%3E%3Crect x='46' y='46' width='36' height='36' rx='8' fill='%231e1b4b' stroke='%23f59e0b' stroke-width='4'/%3E%3Ctext x='64' y='73' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3ESP%3C/text%3E%3C/svg%3E" />
+  <link id="apple-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%231e1b4b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='26' fill='url(%23g)'/%3E%3Cg stroke='%23f59e0b' stroke-width='6' stroke-linecap='round' opacity='0.95'%3E%3Cline x1='30' y1='26' x2='30' y2='102'/%3E%3Cline x1='48' y1='26' x2='48' y2='102'/%3E%3Cline x1='80' y1='26' x2='80' y2='102'/%3E%3Cline x1='98' y1='26' x2='98' y2='102'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='6' stroke-linecap='round'%3E%3Cline x1='22' y1='42' x2='106' y2='42'/%3E%3Cline x1='22' y1='64' x2='106' y2='64'/%3E%3Cline x1='22' y1='86' x2='106' y2='86'/%3E%3C/g%3E%3Crect x='46' y='46' width='36' height='36' rx='8' fill='%231e1b4b' stroke='%23f59e0b' stroke-width='4'/%3E%3Ctext x='64' y='73' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3ESP%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root { color-scheme: light; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #printable-delivery-note, #printable-delivery-note * {
+        visibility: visible !important;
+      }
+      #printable-delivery-note {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border: 1px solid #1e293b !important;
+        padding: 24px !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="header-logo-box" class="w-10 h-10 rounded-xl overflow-hidden shrink-0 shadow-sm border border-indigo-100 bg-indigo-900 flex items-center justify-center"></div>
+        <div class="min-w-0">
+          <h1 id="header-company-name" class="text-sm sm:text-base font-bold text-slate-900 truncate">Sivasakthi Powerloom</h1>
+          <p id="header-week-badge" class="text-[11px] sm:text-xs text-indigo-600 font-medium truncate">Week #1 · Processing</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="profit-toggle-btn" title="Show or Hide Profit" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition flex items-center gap-1.5">
+          <i id="profit-toggle-icon" data-lucide="eye" class="w-3.5 h-3.5"></i>
+          <span id="profit-toggle-label">Profit: ON</span>
+        </button>
+        <button id="open-add-loom-btn" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition flex items-center gap-1 shadow-sm">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Add Loom</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs (Desktop) -->
+    <nav class="hidden md:block bg-slate-50/70 border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-6 flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <button data-nav="dashboard" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 transition flex items-center gap-2 whitespace-nowrap">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Dashboard</span>
+        </button>
+        <button data-nav="loom" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 transition flex items-center gap-2 whitespace-nowrap">
+          <i data-lucide="sliders" class="w-4 h-4"></i>
+          <span>Loom Ledger</span>
+        </button>
+        <button data-nav="delivery" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 transition flex items-center gap-2 whitespace-nowrap">
+          <i data-lucide="truck" class="w-4 h-4"></i>
+          <span>Delivery Note</span>
+        </button>
+        <button data-nav="history" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 transition flex items-center gap-2 whitespace-nowrap">
+          <i data-lucide="history" class="w-4 h-4"></i>
+          <span>Weekly History</span>
+        </button>
+        <button data-nav="settings" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 transition flex items-center gap-2 whitespace-nowrap">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>Settings</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 pb-24 md:pb-10">
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="view-dashboard" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Weekly Loom Summary</h2>
+          <p id="dash-week-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="dash-amavasai-btn" class="px-3 py-2 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-xs sm:text-sm font-semibold text-amber-800 flex items-center gap-1.5 transition whitespace-nowrap">
+            <i data-lucide="calendar-off" class="w-4 h-4 text-amber-600 shrink-0"></i>
+            <span>Holiday</span>
+          </button>
+          <button id="go-delivery-quick-btn" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-1.5 transition">
+            <i data-lucide="file-text" class="w-4 h-4 text-indigo-600"></i>
+            <span>Delivery Note</span>
+          </button>
+          <button id="open-close-week-btn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Close Week</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="dashboard-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
+            <i data-lucide="grid" class="w-4 h-4 text-indigo-600"></i>
+            <span>All Looms</span>
+            <span id="loom-count-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700"></span>
+          </h3>
+          <span class="text-xs text-slate-500">Tap a loom to open ledger</span>
+        </div>
+        <div id="dashboard-loom-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LOOM WORKSPACE -->
+    <section id="view-loom" class="hidden space-y-4">
+      <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="loom-switcher-pills"></div>
+        <div id="selected-loom-banner" class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-2 border-t border-slate-100"></div>
+      </div>
+
+      <!-- 4 Tabs without numbering -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 bg-slate-200/70 p-1 rounded-2xl">
+        <button data-stage="shop" class="stage-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+          <i data-lucide="store" class="w-4 h-4 shrink-0"></i>
+          <span class="truncate">Shop Account</span>
+        </button>
+        <button data-stage="weaver" class="stage-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+          <i data-lucide="user-check" class="w-4 h-4 shrink-0"></i>
+          <span class="truncate">Weaver Wage</span>
+        </button>
+        <button data-stage="profit" class="stage-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+          <i data-lucide="trending-up" class="w-4 h-4 shrink-0"></i>
+          <span class="truncate">Profit &amp; Cost</span>
+        </button>
+        <button data-stage="notes" class="stage-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+          <i data-lucide="sticky-note" class="w-4 h-4 shrink-0"></i>
+          <span class="truncate">Notes</span>
+        </button>
+      </div>
+
+      <div id="stage-content" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW 3: DELIVERY NOTE -->
+    <section id="view-delivery" class="hidden space-y-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Delivery Note (All Looms)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Load pieces from weekly ledger or add manually. Download the PDF-ready slip if print preview is blocked.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="dn-auto-load-btn" class="px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>Load from Ledger</span>
+          </button>
+          <button id="dn-download-pdf-btn" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
+            <i data-lucide="file-down" class="w-4 h-4"></i>
+            <span>Download PDF / Print Slip</span>
+          </button>
+          <button id="dn-print-btn" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="printable-delivery-note" class="bg-white p-4 sm:p-8 rounded-2xl border border-slate-300 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b-2 border-slate-800 pb-4">
+          <div class="flex items-start gap-3">
+            <div id="dn-logo-box" class="w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-slate-200 bg-indigo-900 flex items-center justify-center"></div>
+            <div class="space-y-0.5">
+              <h2 id="dn-company-name" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Sivasakthi Powerloom</h2>
+              <p id="dn-company-address" class="text-xs sm:text-sm text-slate-600"></p>
+              <p id="dn-company-phone" class="text-xs sm:text-sm text-slate-600"></p>
+            </div>
+          </div>
+          <div class="sm:text-right space-y-2 shrink-0">
+            <div class="inline-block px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold uppercase tracking-wider whitespace-nowrap">Delivery Note</div>
+            <div class="flex sm:justify-end items-center gap-2 text-xs sm:text-sm">
+              <span class="font-semibold text-slate-600">Date:</span>
+              <input id="dn-date-input" type="date" class="px-2 py-1 rounded-lg border border-slate-300 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div class="flex sm:justify-end items-center gap-2 text-xs sm:text-sm">
+              <span class="font-semibold text-slate-600">No:</span>
+              <input id="dn-no-input" type="text" class="w-28 px-2 py-1 rounded-lg border border-slate-300 text-xs sm:text-sm font-medium sm:text-right focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-slate-600 whitespace-nowrap">To (Shop):</span>
+            <input id="dn-to-input" type="text" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-slate-600 whitespace-nowrap">Note:</span>
+            <input id="dn-note-input" type="text" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div id="dn-looms-container" class="space-y-4"></div>
+
+        <div class="flex items-center justify-between bg-indigo-50 border border-indigo-200 rounded-xl px-4 py-3">
+          <span class="text-sm sm:text-base font-bold text-indigo-900">Grand Total Pieces (All Looms)</span>
+          <span id="dn-grand-total" class="text-lg sm:text-2xl font-extrabold text-indigo-700 tabular-nums">0</span>
+        </div>
+
+        <!-- Clean Verification Footer -->
+        <div class="pt-6 border-t border-slate-200 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="space-y-6">
+              <p class="text-xs font-bold text-slate-700 uppercase">Receiver Signature</p>
+              <div class="border-b border-dashed border-slate-400 h-8"></div>
+              <p class="text-xs text-slate-500">Name / Shop Stamp</p>
+            </div>
+            <div class="space-y-6 sm:text-right">
+              <p class="text-xs font-bold text-slate-700 uppercase">Authorized Verification</p>
+              <div class="border-b border-dashed border-slate-400 h-8"></div>
+              <p class="text-xs text-slate-500">Signature &amp; Date</p>
+            </div>
+          </div>
+          <div class="text-center pt-4 border-t border-slate-100">
+            <p class="text-xs sm:text-sm font-extrabold tracking-[0.22em] text-indigo-900 uppercase">CRAFTING QUALITY. WEAVING TRUST.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: WEEKLY HISTORY -->
+    <section id="view-history" class="hidden space-y-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Weekly History (Archived Weeks)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Closed weeks are locked and saved here automatically.</p>
+        </div>
+        <button id="export-csv-history-btn" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-1.5 transition self-start sm:self-auto">
+          <i data-lucide="download" class="w-4 h-4 text-emerald-600"></i>
+          <span>Export Excel (CSV)</span>
+        </button>
+      </div>
+      <div id="history-list" class="space-y-3"></div>
+    </section>
+
+    <!-- VIEW 5: SETTINGS & LOGO & BACKUP -->
+    <section id="view-settings" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Company & Defaults -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="building-2" class="w-4 h-4 text-indigo-600"></i>
+            <span>Company &amp; Defaults</span>
+          </h2>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Company Name</label>
+              <input id="set-company-name" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Address</label>
+              <input id="set-address" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Phone Number</label>
+              <input id="set-phone" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Default Shop Rate (₹)</label>
+                <input id="set-default-shop-rate" type="number" min="0" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Default Cone / Piece (g)</label>
+                <input id="set-default-cone-grams" type="number" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+            <button id="save-settings-btn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition shadow-sm">Save Settings</button>
+          </div>
+        </div>
+
+        <!-- App Logo & Backup -->
+        <div class="space-y-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="image" class="w-4 h-4 text-indigo-600"></i>
+              <span>App Logo &amp; Chrome Shortcut Icon</span>
+            </h2>
+            <p class="text-xs text-slate-500">Used in Chrome tab/shortcut icon, app header, and Delivery Note.</p>
+            <div class="flex items-center gap-4">
+              <div id="settings-logo-preview" class="w-16 h-16 rounded-2xl overflow-hidden border border-slate-200 bg-indigo-900 shrink-0 flex items-center justify-center shadow-sm"></div>
+              <div class="flex flex-wrap gap-2">
+                <label class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-semibold cursor-pointer transition flex items-center gap-1.5">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>Upload Logo</span>
+                  <input id="logo-upload-input" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="logo-reset-btn" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">Use Default Logo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="cloud" class="w-4 h-4 text-indigo-600"></i>
+                <span>Cloud Sync (Google Apps Script)</span>
+              </h2>
+              <span id="sync-status-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 whitespace-nowrap">Not Configured</span>
+            </div>
+            <p class="text-xs text-slate-500">Connect your Google Apps Script Web App URL to sync data live between mobile and laptop (works smoothly when hosted on GitHub Pages).</p>
+            <div class="space-y-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Backup Gmail ID</label>
+                <input id="set-backup-email" type="email" placeholder="yourname@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Google Apps Script Web App URL</label>
+                <input id="set-script-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+                <input id="set-auto-sync" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                <span>Auto-Sync on changes</span>
+              </label>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button id="cloud-push-btn" type="button" class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+                  <span>Push to Cloud</span>
+                </button>
+                <button id="cloud-pull-btn" type="button" class="py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i>
+                  <span>Pull from Cloud</span>
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="save-cloud-settings-btn" type="button" class="flex-1 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Save Sync Settings</button>
+                <button id="copy-apps-script-btn" type="button" class="flex-1 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Copy Script Code</span>
+                </button>
+              </div>
+              <p id="sync-last-time" class="text-[11px] text-slate-400"></p>
+            </div>
+          </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+              <span>Safety &amp; Backup</span>
+            </h2>
+            <p class="text-xs text-slate-600">All data stays in your browser. Download a weekly JSON backup to keep records permanently safe.</p>
+            <div class="space-y-2">
+              <button id="backup-download-btn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold flex items-center justify-center gap-2 transition shadow-sm">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Download Full Backup (JSON)</span>
+              </button>
+              <label class="w-full py-2.5 rounded-xl border-2 border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-700 text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+                <i data-lucide="upload" class="w-4 h-4 text-indigo-600"></i>
+                <span>Restore Backup File (JSON)</span>
+                <input id="backup-restore-input" type="file" accept=".json" class="hidden" />
+              </label>
+              <button id="export-csv-btn" class="w-full py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-semibold flex items-center justify-center gap-2 transition">
+                <i data-lucide="table" class="w-4 h-4 text-indigo-600"></i>
+                <span>Export Excel (CSV)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 shadow-[0_-2px_10px_rgba(15,23,42,0.06)] no-print">
+    <div class="grid grid-cols-5 h-16">
+      <button data-nav="dashboard" class="mobile-nav-tab flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span>Home</span>
+      </button>
+      <button data-nav="loom" class="mobile-nav-tab flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition">
+        <i data-lucide="sliders" class="w-5 h-5"></i>
+        <span>Looms</span>
+      </button>
+      <button data-nav="delivery" class="mobile-nav-tab flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition">
+        <i data-lucide="truck" class="w-5 h-5"></i>
+        <span>Delivery</span>
+      </button>
+      <button data-nav="history" class="mobile-nav-tab flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition">
+        <i data-lucide="history" class="w-5 h-5"></i>
+        <span>History</span>
+      </button>
+      <button data-nav="settings" class="mobile-nav-tab flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition">
+        <i data-lucide="settings" class="w-5 h-5"></i>
+        <span>Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[1px] p-3 sm:p-4 no-print">
+    <div id="modal-card" class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 space-y-4"></div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toast-container" class="fixed top-20 right-3 sm:right-6 z-50 flex flex-col gap-2 max-w-[90vw] sm:max-w-sm pointer-events-none no-print"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'sivasakthi_powerloom_en_v2';
+      const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+      const DEFAULT_LOGO_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%231e1b4b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='26' fill='url(%23g)'/%3E%3Cg stroke='%23f59e0b' stroke-width='6' stroke-linecap='round' opacity='0.95'%3E%3Cline x1='30' y1='26' x2='30' y2='102'/%3E%3Cline x1='48' y1='26' x2='48' y2='102'/%3E%3Cline x1='80' y1='26' x2='80' y2='102'/%3E%3Cline x1='98' y1='26' x2='98' y2='102'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='6' stroke-linecap='round'%3E%3Cline x1='22' y1='42' x2='106' y2='42'/%3E%3Cline x1='22' y1='64' x2='106' y2='64'/%3E%3Cline x1='22' y1='86' x2='106' y2='86'/%3E%3C/g%3E%3Crect x='46' y='46' width='36' height='36' rx='8' fill='%231e1b4b' stroke='%23f59e0b' stroke-width='4'/%3E%3Ctext x='64' y='73' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3ESP%3C/text%3E%3C/svg%3E";
+
+      function todayISO() {
+        const d = new Date();
+        const off = d.getTimezoneOffset();
+        return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
+      }
+
+      function createId(prefix) {
+        return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      }
+
+      function defaultAttendance() {
+        return {
+          Mon: 'present',
+          Tue: 'present',
+          Wed: 'present',
+          Thu: 'present',
+          Fri: 'present',
+          Sat: 'present',
+          Sun: 'sunday'
+        };
+      }
+
+      function createInitialState() {
+        const today = todayISO();
+        return {
+          showProfit: true,
+          settings: {
+            companyName: 'Sivasakthi Powerloom',
+            address: 'Salem, Tamil Nadu',
+            phone: '',
+            defaultShopRate: 45,
+            defaultConeGrams: 110,
+            logoDataUrl: '',
+            backupEmail: '',
+            scriptUrl: '',
+            autoSync: false,
+            lastSynced: ''
+          },
+          activeNav: 'dashboard',
+          selectedLoomId: 'loom_02',
+          activeStage: 'shop',
+          currentWeekNo: 1,
+          currentWeekStart: today,
+          looms: [
+            {
+              id: 'loom_01',
+              name: 'Loom 01',
+              active: true,
+              shopName: 'Shop 1 (Perumal)',
+              weaverName: 'Weaver 1',
+              design: 'Perumal Design',
+              cardNo: '496',
+              upperWarpEnds: 3160,
+              upperWarpMeters: 650,
+              lowerWarpEnds: 2950,
+              lowerWarpMeters: 1100,
+              pieceLength: '2.25m (2m + 6" Patti)',
+              targetPieces: 580,
+              shopRate: 45,
+              weaverRate: 18,
+              conePerPieceGrams: 110,
+              openingShopBalance: 0,
+              openingWeaverBalance: 0,
+              openingConeGrams: 0,
+              attendance: defaultAttendance(),
+              shopEntries: [
+                { id: 'se_1a', date: today, desc: 'Piece Delivery', pieces: 25, coneGrams: 8480, cashReceived: 0 },
+                { id: 'se_1b', date: today, desc: 'Piece Delivery & Cash', pieces: 30, coneGrams: 0, cashReceived: 2000 }
+              ],
+              weaverEntries: [
+                { id: 'we_1a', date: today, pieces: 55, wagePaid: 500, coneIssuedGrams: 6500, note: 'Weekly advance' }
+              ],
+              expenses: [],
+              notes: [
+                { id: 'nt_1a', date: today, text: 'Regular shift Mon-Sat. Sunday 2-3 hrs & weekly settlement.' }
+              ]
+            },
+            {
+              id: 'loom_02',
+              name: 'Loom 02',
+              active: true,
+              shopName: 'SSGOPL Shop',
+              weaverName: 'Weaver 2',
+              design: 'Perumal Design',
+              cardNo: '496',
+              upperWarpEnds: 3160,
+              upperWarpMeters: 650,
+              lowerWarpEnds: 2950,
+              lowerWarpMeters: 1100,
+              pieceLength: '2.25m (2m + 6" Patti)',
+              targetPieces: 580,
+              shopRate: 45,
+              weaverRate: 18,
+              conePerPieceGrams: 110,
+              openingShopBalance: 925,
+              openingWeaverBalance: 0,
+              openingConeGrams: 17630,
+              attendance: defaultAttendance(),
+              shopEntries: [
+                { id: 'se_2a', date: today, desc: 'Pieces & Cone', pieces: 31, coneGrams: 10030, cashReceived: 0 },
+                { id: 'se_2b', date: today, desc: 'Pieces & Cash', pieces: 50, coneGrams: 0, cashReceived: 3500 }
+              ],
+              weaverEntries: [
+                { id: 'we_2a', date: today, pieces: 81, wagePaid: 1000, coneIssuedGrams: 9200, note: 'Weekly wage paid' }
+              ],
+              expenses: [
+                { id: 'ex_2a', date: today, category: 'Achu Charge', name: 'Achu (PDF reference)', amount: 1200 },
+                { id: 'ex_2b', date: today, category: 'Zari Warp', name: 'Zari Warp 3160', amount: 600 }
+              ],
+              notes: [
+                { id: 'nt_2a', date: today, text: 'From PDF SSGOPL_02-No: Perumal Design card #496, 580 pcs/warp target.' }
+              ]
+            },
+            {
+              id: 'loom_03',
+              name: 'Loom 03',
+              active: true,
+              shopName: 'SSGOPL Shop',
+              weaverName: 'Weaver 3',
+              design: 'Perumal Design',
+              cardNo: '496',
+              upperWarpEnds: 3160,
+              upperWarpMeters: 650,
+              lowerWarpEnds: 2950,
+              lowerWarpMeters: 1100,
+              pieceLength: '2.25m (2m + 6" Patti)',
+              targetPieces: 580,
+              shopRate: 45,
+              weaverRate: 15,
+              conePerPieceGrams: 110,
+              openingShopBalance: 0,
+              openingWeaverBalance: 0,
+              openingConeGrams: 0,
+              attendance: defaultAttendance(),
+              shopEntries: [
+                { id: 'se_3a', date: today, desc: 'Pieces & Cash', pieces: 40, coneGrams: 5000, cashReceived: 1500 }
+              ],
+              weaverEntries: [
+                { id: 'we_3a', date: today, pieces: 40, wagePaid: 400, coneIssuedGrams: 4600, note: '' }
+              ],
+              expenses: [],
+              notes: []
+            },
+            {
+              id: 'loom_04',
+              name: 'Loom 04',
+              active: true,
+              shopName: 'SSGOPL Shop',
+              weaverName: 'Weaver 4',
+              design: 'Perumal Design',
+              cardNo: '496',
+              upperWarpEnds: 3160,
+              upperWarpMeters: 650,
+              lowerWarpEnds: 2950,
+              lowerWarpMeters: 1100,
+              pieceLength: '2.25m (2m + 6" Patti)',
+              targetPieces: 580,
+              shopRate: 45,
+              weaverRate: 18,
+              conePerPieceGrams: 110,
+              openingShopBalance: 0,
+              openingWeaverBalance: 0,
+              openingConeGrams: 0,
+              attendance: defaultAttendance(),
+              shopEntries: [],
+              weaverEntries: [],
+              expenses: [],
+              notes: []
+            },
+            {
+              id: 'loom_05',
+              name: 'Loom 05',
+              active: true,
+              shopName: 'SSGOPL Shop',
+              weaverName: 'Weaver 5',
+              design: 'Perumal Design',
+              cardNo: '496',
+              upperWarpEnds: 3160,
+              upperWarpMeters: 650,
+              lowerWarpEnds: 2950,
+              lowerWarpMeters: 1100,
+              pieceLength: '2.25m (2m + 6" Patti)',
+              targetPieces: 580,
+              shopRate: 45,
+              weaverRate: 15,
+              conePerPieceGrams: 110,
+              openingShopBalance: 0,
+              openingWeaverBalance: 0,
+              openingConeGrams: 0,
+              attendance: defaultAttendance(),
+              shopEntries: [],
+              weaverEntries: [],
+              expenses: [],
+              notes: []
+            }
+          ],
+          deliveryNote: {
+            date: today,
+            no: 'DN-001',
+            to: 'SSGOPL Shop',
+            note: 'Ponnadai (2.25m)',
+            batches: {
+              loom_01: [25, 30],
+              loom_02: [31, 50],
+              loom_03: [40],
+              loom_04: [],
+              loom_05: []
+            }
+          },
+          history: []
+        };
+      }
+
+      let state = loadState();
+
+      function normalizeLoom(l) {
+        if (!l.attendance) l.attendance = defaultAttendance();
+        if (!Array.isArray(l.notes)) l.notes = [];
+        if (!Array.isArray(l.shopEntries)) l.shopEntries = [];
+        if (!Array.isArray(l.weaverEntries)) l.weaverEntries = [];
+        if (!Array.isArray(l.expenses)) l.expenses = [];
+        return l;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.looms) && parsed.settings) {
+              parsed.looms = parsed.looms.map(normalizeLoom);
+              if (typeof parsed.showProfit !== 'boolean') parsed.showProfit = true;
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return createInitialState();
+      }
+
+      let syncTimer = null;
+
+      function formatLiveDateTime() {
+        const now = new Date();
+        const datePart = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        const timePart = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+        return `${datePart} · ${timePart}`;
+      }
+
+      function saveState(skipAutoSync) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        if (!skipAutoSync && state.settings && state.settings.autoSync && /^https:\/\//.test(state.settings.scriptUrl || '')) {
+          clearTimeout(syncTimer);
+          syncTimer = setTimeout(() => { pushToCloud(true); }, 1800);
+        }
+      }
+
+      function updateSyncBadge(statusText, cls) {
+        const badge = document.getElementById('sync-status-badge');
+        if (badge) {
+          badge.textContent = statusText;
+          badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full whitespace-nowrap ' + cls;
+        }
+        const lastEl = document.getElementById('sync-last-time');
+        if (lastEl) {
+          lastEl.textContent = state.settings.lastSynced ? ('Last synced: ' + state.settings.lastSynced) : '';
+        }
+      }
+
+      async function pushToCloud(silent) {
+        const url = (state.settings && state.settings.scriptUrl || '').trim();
+        if (!/^https:\/\//.test(url)) {
+          if (!silent) showToast('Enter a valid https:// Google Apps Script URL in Settings', 'error');
+          return;
+        }
+        updateSyncBadge('Syncing...', 'bg-amber-50 text-amber-700');
+        try {
+          const payload = {
+            action: 'save',
+            backupEmail: (state.settings.backupEmail || '').trim(),
+            updatedAt: new Date().toISOString(),
+            data: state
+          };
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          state.settings.lastSynced = formatLiveDateTime();
+          saveState(true);
+          updateSyncBadge('Synced', 'bg-emerald-50 text-emerald-700');
+          if (!silent) showToast('Cloud backup saved successfully!');
+        } catch (err) {
+          updateSyncBadge('Sync Error', 'bg-rose-50 text-rose-700');
+          if (!silent) showToast('Could not reach Apps Script URL. Check URL/deployment permissions.', 'error');
+        }
+      }
+
+      async function pullFromCloud() {
+        const url = (state.settings && state.settings.scriptUrl || '').trim();
+        if (!/^https:\/\//.test(url)) {
+          showToast('Enter a valid https:// Google Apps Script URL in Settings', 'error');
+          return;
+        }
+        updateSyncBadge('Loading...', 'bg-amber-50 text-amber-700');
+        try {
+          const sep = url.includes('?') ? '&' : '?';
+          const res = await fetch(url + sep + 'action=load&t=' + Date.now());
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          const remote = json && (json.data || json);
+          if (remote && Array.isArray(remote.looms) && remote.settings) {
+            remote.looms = remote.looms.map(normalizeLoom);
+            // Keep current sync config intact if remote is older
+            const keepUrl = url;
+            const keepEmail = state.settings.backupEmail || remote.settings.backupEmail || '';
+            const keepAuto = !!state.settings.autoSync;
+            state = remote;
+            state.settings.scriptUrl = keepUrl;
+            state.settings.backupEmail = keepEmail;
+            state.settings.autoSync = keepAuto;
+            state.settings.lastSynced = formatLiveDateTime();
+            saveState(true);
+            renderAll();
+            updateSyncBadge('Synced', 'bg-emerald-50 text-emerald-700');
+            showToast('Latest data loaded from Google Cloud!');
+          } else {
+            updateSyncBadge('No Cloud Data', 'bg-slate-100 text-slate-600');
+            showToast('No saved backup found in Cloud yet.', 'info');
+          }
+        } catch (err) {
+          updateSyncBadge('Sync Error', 'bg-rose-50 text-rose-700');
+          showToast('Could not load from Apps Script URL.', 'error');
+        }
+      }
+
+      function getAppsScriptTemplate() {
+        return [
+          "const FILE_NAME = 'sivasakthi_powerloom_backup.json';",
+          "function getOrCreateFile_() {",
+          "  const files = DriveApp.getFilesByName(FILE_NAME);",
+          "  if (files.hasNext()) return files.next();",
+          "  return DriveApp.createFile(FILE_NAME, '{}', MimeType.PLAIN_TEXT);",
+          "}",
+          "function doGet() {",
+          "  const file = getOrCreateFile_();",
+          "  const txt = file.getBlob().getDataAsString() || '{}';",
+          "  return ContentService.createTextOutput(txt).setMimeType(ContentService.MimeType.JSON);",
+          "}",
+          "function doPost(e) {",
+          "  const body = JSON.parse(e.postData.contents || '{}');",
+          "  const file = getOrCreateFile_();",
+          "  file.setContent(JSON.stringify(body));",
+          "  if (body.backupEmail) {",
+          "    const props = PropertiesService.getScriptProperties();",
+          "    const today = new Date().toISOString().slice(0, 10);",
+          "    if (props.getProperty('lastMailDate') !== today) {",
+          "      MailApp.sendEmail({",
+          "        to: body.backupEmail,",
+          "        subject: 'Sivasakthi Powerloom Daily Backup - ' + today,",
+          "        body: 'Attached is your automatic daily backup file.',",
+          "        attachments: [file.getBlob()]",
+          "      });",
+          "      props.setProperty('lastMailDate', today);",
+          "    }",
+          "  }",
+          "  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);",
+          "}"
+        ].join('\n');
+      }
+
+      function copyTextSafe(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+
+      function getLogoSrc() {
+        return (state.settings && state.settings.logoDataUrl) || DEFAULT_LOGO_SVG;
+      }
+
+      function syncLogoAndBrand() {
+        const logoSrc = getLogoSrc();
+        const imgTag = `<img src="${logoSrc}" alt="Logo" class="w-full h-full object-cover" />`;
+        const hLogo = document.getElementById('header-logo-box');
+        if (hLogo) hLogo.innerHTML = imgTag;
+        const dLogo = document.getElementById('dn-logo-box');
+        if (dLogo) dLogo.innerHTML = imgTag;
+        const sLogo = document.getElementById('settings-logo-preview');
+        if (sLogo) sLogo.innerHTML = imgTag;
+
+        const fav = document.getElementById('favicon-link');
+        if (fav) fav.href = logoSrc;
+        const apple = document.getElementById('apple-icon-link');
+        if (apple) apple.href = logoSrc;
+
+        const cName = (state.settings && state.settings.companyName) || 'Sivasakthi Powerloom';
+        document.getElementById('header-company-name').textContent = cName;
+        document.getElementById('header-week-badge').textContent = `Week #${state.currentWeekNo} · Processing`;
+        document.title = `${cName} — Loom Ledger & Delivery Note`;
+
+        const ptBtn = document.getElementById('profit-toggle-btn');
+        const ptLbl = document.getElementById('profit-toggle-label');
+        const ptIcon = document.getElementById('profit-toggle-icon');
+        if (state.showProfit) {
+          ptBtn.className = 'px-2.5 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition flex items-center gap-1.5';
+          ptLbl.textContent = 'Profit: ON';
+          if (ptIcon) ptIcon.setAttribute('data-lucide', 'eye');
+        } else {
+          ptBtn.className = 'px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition flex items-center gap-1.5';
+          ptLbl.textContent = 'Profit: OFF';
+          if (ptIcon) ptIcon.setAttribute('data-lucide', 'eye-off');
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function num(val) {
+        const n = Number(val);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function money(val) {
+        const n = num(val);
+        return '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+      }
+
+      function profitText(val) {
+        return state.showProfit ? money(val) : '••••';
+      }
+
+      function kgText(grams) {
+        return (num(grams) / 1000).toFixed(2) + ' kg';
+      }
+
+      function calcAttendance(att) {
+        const a = att || defaultAttendance();
+        let present = 0, sunday = 0, leave = 0, amavasai = 0;
+        DAYS.forEach((d) => {
+          const st = a[d] || (d === 'Sun' ? 'sunday' : 'present');
+          if (st === 'present') present++;
+          else if (st === 'sunday') sunday++;
+          else if (st === 'leave') leave++;
+          else if (st === 'amavasai') amavasai++;
+        });
+        return { present, sunday, leave, amavasai };
+      }
+
+      function calcLoom(loom) {
+        const shopPieces = (loom.shopEntries || []).reduce((s, e) => s + num(e.pieces), 0);
+        const shopConeReceived = (loom.shopEntries || []).reduce((s, e) => s + num(e.coneGrams), 0);
+        const shopCashReceived = (loom.shopEntries || []).reduce((s, e) => s + num(e.cashReceived), 0);
+        const shopGrossValue = shopPieces * num(loom.shopRate);
+        const shopClosingBalance = num(loom.openingShopBalance) + shopGrossValue - shopCashReceived;
+
+        const weaverPieces = (loom.weaverEntries || []).reduce((s, e) => s + num(e.pieces), 0);
+        const weaverWagePaid = (loom.weaverEntries || []).reduce((s, e) => s + num(e.wagePaid), 0);
+        const weaverConeIssued = (loom.weaverEntries || []).reduce((s, e) => s + num(e.coneIssuedGrams), 0);
+        const weaverWageEarned = weaverPieces * num(loom.weaverRate);
+        const weaverClosingBalance = num(loom.openingWeaverBalance) + weaverWageEarned - weaverWagePaid;
+
+        const totalExpenses = (loom.expenses || []).reduce((s, e) => s + num(e.amount), 0);
+        const expectedConeUsed = Math.max(shopPieces, weaverPieces) * num(loom.conePerPieceGrams);
+        const closingConeGrams = num(loom.openingConeGrams) + shopConeReceived - expectedConeUsed;
+
+        const profitPiecesBasis = shopPieces > 0 ? shopPieces : weaverPieces;
+        const revenueForProfit = profitPiecesBasis * num(loom.shopRate);
+        const wageForProfit = (weaverPieces > 0 ? weaverPieces : shopPieces) * num(loom.weaverRate);
+        const netProfit = revenueForProfit - wageForProfit - totalExpenses;
+
+        return {
+          shopPieces, shopConeReceived, shopCashReceived, shopGrossValue, shopClosingBalance,
+          weaverPieces, weaverWagePaid, weaverConeIssued, weaverWageEarned, weaverClosingBalance,
+          totalExpenses, expectedConeUsed, closingConeGrams,
+          revenueForProfit, wageForProfit, netProfit,
+          marginPerPiece: num(loom.shopRate) - num(loom.weaverRate),
+          att: calcAttendance(loom.attendance)
+        };
+      }
+
+      function showToast(message, type) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const bg = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-slate-800' : 'bg-emerald-600';
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto ${bg} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition duration-200`;
+        el.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle'}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
+        container.appendChild(el);
+        if (window.lucide) lucide.createIcons();
+        setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2800);
+      }
+
+      function openModal(html) {
+        const root = document.getElementById('modal-root');
+        const card = document.getElementById('modal-card');
+        card.innerHTML = html;
+        root.classList.remove('hidden');
+        root.classList.add('flex');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function closeModal() {
+        const root = document.getElementById('modal-root');
+        root.classList.add('hidden');
+        root.classList.remove('flex');
+      }
+
+      document.getElementById('modal-root').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-root') closeModal();
+      });
+
+      function switchNav(nav) {
+        state.activeNav = nav;
+        saveState();
+        ['dashboard', 'loom', 'delivery', 'history', 'settings'].forEach((v) => {
+          const sec = document.getElementById('view-' + v);
+          if (sec) sec.classList.toggle('hidden', v !== nav);
+        });
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const active = btn.getAttribute('data-nav') === nav;
+          btn.classList.toggle('border-indigo-600', active);
+          btn.classList.toggle('text-indigo-700', active);
+          btn.classList.toggle('font-bold', active);
+          btn.classList.toggle('border-transparent', !active);
+          btn.classList.toggle('text-slate-600', !active);
+        });
+        document.querySelectorAll('.mobile-nav-tab').forEach((btn) => {
+          const active = btn.getAttribute('data-nav') === nav;
+          btn.classList.toggle('text-indigo-600', active);
+          btn.classList.toggle('text-slate-500', !active);
+        });
+        renderAll();
+      }
+
+      function renderAll() {
+        syncLogoAndBrand();
+        if (state.activeNav === 'dashboard') renderDashboard();
+        if (state.activeNav === 'loom') renderLoomWorkspace();
+        if (state.activeNav === 'delivery') renderDeliveryNote();
+        if (state.activeNav === 'history') renderHistory();
+        if (state.activeNav === 'settings') renderSettings();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderDashboard() {
+        document.getElementById('dash-week-subtitle').textContent = formatLiveDateTime();
+
+        let totIncome = 0, totWages = 0, totExp = 0, totProfit = 0, totPieces = 0;
+        state.looms.forEach((l) => {
+          const c = calcLoom(l);
+          totIncome += c.revenueForProfit;
+          totWages += c.wageForProfit;
+          totExp += c.totalExpenses;
+          totProfit += c.netProfit;
+          totPieces += Math.max(c.shopPieces, c.weaverPieces);
+        });
+
+        document.getElementById('dashboard-kpis').innerHTML = `
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+              <span>Shop Value</span>
+              <i data-lucide="store" class="w-4 h-4 text-indigo-600"></i>
+            </div>
+            <div class="text-lg sm:text-2xl font-extrabold text-slate-900 tabular-nums">${money(totIncome)}</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+              <span>Wages + Expenses</span>
+              <i data-lucide="wallet" class="w-4 h-4 text-amber-600"></i>
+            </div>
+            <div class="text-lg sm:text-2xl font-extrabold text-slate-900 tabular-nums">${money(totWages + totExp)}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Wage: ${money(totWages)} · Exp: ${money(totExp)}</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+              <span>Net Profit</span>
+              <i data-lucide="${state.showProfit ? 'trending-up' : 'eye-off'}" class="w-4 h-4 ${!state.showProfit ? 'text-slate-400' : (totProfit >= 0 ? 'text-emerald-600' : 'text-rose-600')}"></i>
+            </div>
+            <div class="text-lg sm:text-2xl font-extrabold tabular-nums ${!state.showProfit ? 'text-slate-400 tracking-widest' : (totProfit >= 0 ? 'text-emerald-700' : 'text-rose-700')}">${profitText(totProfit)}</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+              <span>Total Pieces</span>
+              <i data-lucide="package" class="w-4 h-4 text-sky-600"></i>
+            </div>
+            <div class="text-lg sm:text-2xl font-extrabold text-slate-900 tabular-nums">${totPieces}</div>
+          </div>
+        `;
+
+        document.getElementById('loom-count-badge').textContent = state.looms.length;
+
+        const grid = document.getElementById('dashboard-loom-grid');
+        grid.innerHTML = state.looms.map((l) => {
+          const c = calcLoom(l);
+          const statusCls = l.active ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200';
+          return `
+            <button data-open-loom="${escapeHtml(l.id)}" class="text-left bg-white p-4 rounded-2xl border border-slate-200 hover:border-indigo-400 hover:shadow-md transition shadow-sm flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2 w-full">
+                <div class="min-w-0">
+                  <div class="text-base font-bold text-slate-900 truncate">${escapeHtml(l.name)}</div>
+                  <div class="text-xs text-slate-500 truncate">${escapeHtml(l.design)} · #${escapeHtml(l.cardNo)}</div>
+                </div>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${statusCls}">${l.active ? 'Active' : 'Inactive'}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs w-full bg-slate-50 p-2.5 rounded-xl">
+                <div class="truncate"><span class="text-slate-400 block text-[10px]">Shop</span><span class="font-semibold text-slate-700">${escapeHtml(l.shopName)}</span></div>
+                <div class="truncate"><span class="text-slate-400 block text-[10px]">Weaver</span><span class="font-semibold text-slate-700">${escapeHtml(l.weaverName)}</span></div>
+                <div><span class="text-slate-400 block text-[10px]">Shop / Wage Rate</span><span class="font-semibold text-slate-800 tabular-nums">₹${num(l.shopRate)} / ₹${num(l.weaverRate)}</span></div>
+                <div><span class="text-slate-400 block text-[10px]">Pieces (Week)</span><span class="font-bold text-indigo-700 tabular-nums">${Math.max(c.shopPieces, c.weaverPieces)}</span></div>
+              </div>
+              <div class="flex items-center justify-between pt-1 w-full text-xs">
+                <span class="text-slate-500 tabular-nums">Cone: <strong class="text-slate-700">${kgText(c.closingConeGrams)}</strong></span>
+                <span class="font-bold tabular-nums ${!state.showProfit ? 'text-slate-400' : (c.netProfit >= 0 ? 'text-emerald-700' : 'text-rose-700')}">Profit: ${profitText(c.netProfit)}</span>
+              </div>
+              ${(c.att.leave > 0 || c.att.amavasai > 0) ? `<div class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-lg self-start">Leave: ${c.att.leave} · Amavasai: ${c.att.amavasai}</div>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-open-loom]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedLoomId = btn.getAttribute('data-open-loom');
+            switchNav('loom');
+          });
+        });
+      }
+
+      function getSelectedLoom() {
+        let loom = state.looms.find((l) => l.id === state.selectedLoomId);
+        if (!loom && state.looms.length > 0) {
+          loom = state.looms[0];
+          state.selectedLoomId = loom.id;
+        }
+        return loom ? normalizeLoom(loom) : null;
+      }
+
+      function renderLoomWorkspace() {
+        const loom = getSelectedLoom();
+        if (!loom) return;
+
+        const pills = document.getElementById('loom-switcher-pills');
+        pills.innerHTML = state.looms.map((l) => {
+          const active = l.id === loom.id;
+          return `<button data-select-loom="${escapeHtml(l.id)}" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition ${active ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${escapeHtml(l.name)}</button>`;
+        }).join('');
+
+        pills.querySelectorAll('[data-select-loom]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedLoomId = btn.getAttribute('data-select-loom');
+            saveState();
+            renderLoomWorkspace();
+            if (window.lucide) lucide.createIcons();
+          });
+        });
+
+        const estDays = Math.ceil(num(loom.targetPieces) / 12);
+        document.getElementById('selected-loom-banner').innerHTML = `
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(loom.name)} — ${escapeHtml(loom.design)} (#${escapeHtml(loom.cardNo)})</h2>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${loom.active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${loom.active ? 'Active' : 'Inactive'}</span>
+            </div>
+            <p class="text-xs text-slate-500">
+              Zari Warp: <strong>${num(loom.upperWarpEnds)}</strong> ends / ${num(loom.upperWarpMeters)}m ·
+              Base Warp: <strong>${num(loom.lowerWarpEnds)}</strong> ends / ${num(loom.lowerWarpMeters)}m ·
+              ${escapeHtml(loom.pieceLength)} · Target: <strong>${num(loom.targetPieces)}</strong> (~${estDays} days)
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="edit-loom-meta-btn" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+              <i data-lucide="edit-3" class="w-3.5 h-3.5 text-indigo-600"></i>
+              <span>Edit All Loom Details</span>
+            </button>
+          </div>
+        `;
+        document.getElementById('edit-loom-meta-btn').addEventListener('click', () => openEditLoomModal(loom));
+
+        document.querySelectorAll('.stage-tab').forEach((btn) => {
+          const active = btn.getAttribute('data-stage') === state.activeStage;
+          btn.classList.toggle('bg-white', active);
+          btn.classList.toggle('text-indigo-700', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-slate-600', !active);
+        });
+
+        const calc = calcLoom(loom);
+        const container = document.getElementById('stage-content');
+        if (state.activeStage === 'shop') renderShopStage(container, loom, calc);
+        if (state.activeStage === 'weaver') renderWeaverStage(container, loom, calc);
+        if (state.activeStage === 'profit') renderProfitStage(container, loom, calc);
+        if (state.activeStage === 'notes') renderNotesStage(container, loom);
+      }
+
+      function renderShopStage(container, loom, c) {
+        container.innerHTML = `
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="text-[11px] font-semibold text-slate-500">Shop &amp; Rate</div>
+              <div class="text-sm font-bold text-slate-900 truncate mt-0.5">${escapeHtml(loom.shopName)}</div>
+              <div class="text-xs text-indigo-600 font-semibold tabular-nums">₹${num(loom.shopRate)} / pc</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="text-[11px] font-semibold text-slate-500">Total Piece Value</div>
+              <div class="text-base sm:text-xl font-extrabold text-slate-900 tabular-nums mt-0.5">${money(c.shopGrossValue)}</div>
+              <div class="text-[11px] text-slate-500 tabular-nums">${c.shopPieces} × ₹${num(loom.shopRate)}</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="text-[11px] font-semibold text-slate-500">Shop Balance (incl. Prev)</div>
+              <div class="text-base sm:text-xl font-extrabold tabular-nums mt-0.5 ${c.shopClosingBalance >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${money(c.shopClosingBalance)}</div>
+              <div class="text-[11px] text-slate-500 tabular-nums">Prev: ${money(loom.openingShopBalance)}</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="text-[11px] font-semibold text-slate-500">Cone Balance</div>
+              <div class="text-base sm:text-xl font-extrabold text-sky-700 tabular-nums mt-0.5">${kgText(c.closingConeGrams)}</div>
+              <div class="text-[11px] text-slate-500 tabular-nums">Prev: ${kgText(loom.openingConeGrams)}</div>
+            </div>
+          </div>
+
+          <form id="shop-entry-form" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-800">Add Shop Entry</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              <input name="date" type="date" value="${todayISO()}" required class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+              <input name="desc" type="text" placeholder="Description" value="Piece Delivery" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+              <input name="pieces" type="number" min="0" placeholder="Pieces" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm tabular-nums" />
+              <input name="coneGrams" type="number" min="0" placeholder="Cone (g)" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm tabular-nums" />
+              <input name="cashReceived" type="number" min="0" placeholder="Cash Recd (₹)" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm tabular-nums col-span-2 sm:col-span-1" />
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add Entry</span>
+            </button>
+          </form>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-slate-50 text-slate-600 text-[11px] uppercase border-b border-slate-200">
+                  <tr>
+                    <th class="px-3 py-2.5">Date</th>
+                    <th class="px-3 py-2.5">Description</th>
+                    <th class="px-3 py-2.5 text-right">Pieces</th>
+                    <th class="px-3 py-2.5 text-right">Cone (g)</th>
+                    <th class="px-3 py-2.5 text-right">Cash (₹)</th>
+                    <th class="px-3 py-2.5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${loom.shopEntries.length === 0 ? `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400 text-xs">No shop entries this week</td></tr>` : ''}
+                  ${loom.shopEntries.map((e) => `
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2.5 whitespace-nowrap text-slate-600">${escapeHtml(e.date)}</td>
+                      <td class="px-3 py-2.5 font-medium text-slate-800">${escapeHtml(e.desc)}</td>
+                      <td class="px-3 py-2.5 text-right font-bold text-indigo-700 tabular-nums">${num(e.pieces)}</td>
+                      <td class="px-3 py-2.5 text-right tabular-nums">${num(e.coneGrams)}</td>
+                      <td class="px-3 py-2.5 text-right font-semibold text-emerald-700 tabular-nums">${money(e.cashReceived)}</td>
+                      <td class="px-3 py-2.5 text-right whitespace-nowrap">
+                        <button data-edit-shop="${escapeHtml(e.id)}" title="Edit" class="p-1.5 rounded-lg hover:bg-indigo-50 text-slate-500 hover:text-indigo-600 transition">
+                          <i data-lucide="edit-2" class="w-4 h-4"></i>
+                        </button>
+                        <button data-del-shop="${escapeHtml(e.id)}" title="Delete" class="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition">
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('shop-entry-form').addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const fd = new FormData(ev.target);
+          loom.shopEntries.push({
+            id: createId('se'),
+            date: fd.get('date') || todayISO(),
+            desc: String(fd.get('desc') || 'Piece Delivery').trim(),
+            pieces: num(fd.get('pieces')),
+            coneGrams: num(fd.get('coneGrams')),
+            cashReceived: num(fd.get('cashReceived'))
+          });
+          saveState();
+          showToast('Shop entry added');
+          renderLoomWorkspace();
+          if (window.lucide) lucide.createIcons();
+        });
+
+        container.querySelectorAll('[data-edit-shop]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const entry = loom.shopEntries.find((x) => x.id === btn.getAttribute('data-edit-shop'));
+            if (!entry) return;
+            openModal(`
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900">Edit Shop Entry</h3>
+                <button id="modal-close-x" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+              </div>
+              <form id="edit-shop-entry-form" class="space-y-3 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Date</label>
+                    <input name="date" type="date" value="${escapeHtml(entry.date)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Description</label>
+                    <input name="desc" type="text" value="${escapeHtml(entry.desc)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Pieces</label>
+                    <input name="pieces" type="number" min="0" value="${num(entry.pieces)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Cone (g)</label>
+                    <input name="coneGrams" type="number" min="0" value="${num(entry.coneGrams)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Cash (₹)</label>
+                    <input name="cashReceived" type="number" min="0" value="${num(entry.cashReceived)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 tabular-nums" />
+                  </div>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold">Update Entry</button>
+              </form>
+            `);
+            document.getElementById('modal-close-x').addEventListener('click', closeModal);
+            document.getElementById('edit-shop-entry-form').addEventListener('submit', (ev) => {
+              ev.preventDefault();
+              const fd = new FormData(ev.target);
+              entry.date = fd.get('date') || entry.date;
+              entry.desc = String(fd.get('desc') || '').trim();
+              entry.pieces = num(fd.get('pieces'));
+              entry.coneGrams = num(fd.get('coneGrams'));
+              entry.cashReceived = num(fd.get('cashReceived'));
+              saveState();
+              closeModal();
+              showToast('Shop entry updated');
+              renderLoomWorkspace();
+              if (window.lucide) lucide.createIcons();
+            });
+          });
+        });
+
+        container.querySelectorAll('[data-del-shop]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-shop');
+            loom.shopEntries = loom.shopEntries.filter((x) => x.id !== id);
+            saveState();
+            renderLoomWorkspace();
+            if (window.lucide) lucide.createIcons();
+          });
+        });
+      }
+
+      function renderWeaverStage(container, loom, c) {
+        const statusStyles = {
+          present: { label: 'Full Day', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+          sunday: { label: 'Sun 2–3h', cls: 'bg-sky-50 text-sky-700 border-sky-200' },
+          leave: { label: 'Leave', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
+          amavasai: { label: 'Amavasai', cls: 'bg-amber-50 text-amber-800 border-amber-200' }
+        };
+        const cycleOrder = ['present', 'sunday', 'leave', 'amavasai'];
+
+        container.innerHTML = `
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="text-[11px] font-semibold text-slate-500">Weaver &amp; Custom Rate</div>
+              <div class="text-sm font-bold text-slate-900 truncate mt-0.5">${escapeHtml(loom.weaverName)}</div>
+              <div class="text-xs text-indigo-600 font-semibold tabular-nums">₹${num(loom.weaverRate)} / pc</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="text-[11px] font-semibold text-slate-500">Weekly Wage Earned</div>
+              <div class="text-base sm:text-xl font-extrabold text-slate-900 tabular-nums mt-0.5">${money(c.weaverWageEarned)}</div>
+              <div class="text-[11px] text-slate-500 tabular-nums">${c.weaverPieces} × ₹${num(loom.weaverRate)}</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="text-[11px] font-semibold text-slate-500">Wage Balance Due</div>
+              <div class="text-base sm:text-xl font-extrabold tabular-nums mt-0.5 ${c.weaverClosingBalance > 0 ? 'text-amber-700' : 'text-emerald-700'}">${money(c.weaverClosingBalance)}</div>
+              <div class="text-[11px] text-slate-500 tabular-nums">Prev: ${money(loom.openingWeaverBalance)}</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="text-[11px] font-semibold text-slate-500">Cone Issued (Week)</div>
+              <div class="text-base sm:text-xl font-extrabold text-sky-700 tabular-nums mt-0.5">${kgText(c.weaverConeIssued)}</div>
+              <div class="text-[11px] text-slate-500 tabular-nums">Est. Used: ${kgText(c.expectedConeUsed)}</div>
+            </div>
+          </div>
+
+          <!-- Weaver Leave & Attendance -->
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                  <i data-lucide="calendar-days" class="w-4 h-4 text-indigo-600"></i>
+                  <span>Weekly Attendance &amp; Leave Info</span>
+                </h3>
+                <p class="text-[11px] text-slate-500">Tap any day to cycle: Full Day → Sun 2–3h → Leave → Amavasai</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Full: ${c.att.present}</span>
+                <span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">Sun: ${c.att.sunday}</span>
+                <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">Leave: ${c.att.leave}</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Amavasai: ${c.att.amavasai}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+              ${DAYS.map((d) => {
+                const stKey = (loom.attendance && loom.attendance[d]) || (d === 'Sun' ? 'sunday' : 'present');
+                const st = statusStyles[stKey] || statusStyles.present;
+                return `
+                  <button data-att-day="${d}" class="p-2 rounded-xl border text-center transition hover:shadow-sm ${st.cls}">
+                    <div class="text-xs font-bold">${d}</div>
+                    <div class="text-[10px] font-semibold mt-0.5">${st.label}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <form id="weaver-entry-form" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-800">Add Weaver Wage Entry</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              <input name="date" type="date" value="${todayISO()}" required class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+              <input name="pieces" type="number" min="0" placeholder="Pieces Woven" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm tabular-nums" />
+              <input name="wagePaid" type="number" min="0" placeholder="Wage Paid (₹)" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm tabular-nums" />
+              <input name="coneIssuedGrams" type="number" min="0" placeholder="Cone (g)" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm tabular-nums" />
+              <input name="note" type="text" placeholder="Note" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm col-span-2 sm:col-span-1" />
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add Entry</span>
+            </button>
+          </form>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-slate-50 text-slate-600 text-[11px] uppercase border-b border-slate-200">
+                  <tr>
+                    <th class="px-3 py-2.5">Date</th>
+                    <th class="px-3 py-2.5 text-right">Pieces</th>
+                    <th class="px-3 py-2.5 text-right">Wage Paid</th>
+                    <th class="px-3 py-2.5 text-right">Cone (g)</th>
+                    <th class="px-3 py-2.5">Note</th>
+                    <th class="px-3 py-2.5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${loom.weaverEntries.length === 0 ? `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400 text-xs">No weaver entries this week</td></tr>` : ''}
+                  ${loom.weaverEntries.map((e) => `
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2.5 whitespace-nowrap text-slate-600">${escapeHtml(e.date)}</td>
+                      <td class="px-3 py-2.5 text-right font-bold text-indigo-700 tabular-nums">${num(e.pieces)}</td>
+                      <td class="px-3 py-2.5 text-right font-semibold text-amber-700 tabular-nums">${money(e.wagePaid)}</td>
+                      <td class="px-3 py-2.5 text-right tabular-nums">${num(e.coneIssuedGrams)}</td>
+                      <td class="px-3 py-2.5 text-slate-600">${escapeHtml(e.note || '-')}</td>
+                      <td class="px-3 py-2.5 text-right whitespace-nowrap">
+                        <button data-edit-weaver="${escapeHtml(e.id)}" title="Edit" class="p-1.5 rounded-lg hover:bg-indigo-50 text-slate-500 hover:text-indigo-600 transition">
+                          <i data-lucide="edit-2" class="w-4 h-4"></i>
+                        </button>
+                        <button data-del-weaver="${escapeHtml(e.id)}" title="Delete" class="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition">
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        container.querySelectorAll('[data-att-day]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const d = btn.getAttribute('data-att-day');
+            const curr = loom.attendance[d] || (d === 'Sun' ? 'sunday' : 'present');
+            loom.attendance[d] = cycleOrder[(cycleOrder.indexOf(curr) + 1) % cycleOrder.length];
+            saveState();
+            renderLoomWorkspace();
+            if (window.lucide) lucide.createIcons();
+          });
+        });
+
+        document.getElementById('weaver-entry-form').addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const fd = new FormData(ev.target);
+          loom.weaverEntries.push({
+            id: createId('we'),
+            date: fd.get('date') || todayISO(),
+            pieces: num(fd.get('pieces')),
+            wagePaid: num(fd.get('wagePaid')),
+            coneIssuedGrams: num(fd.get('coneIssuedGrams')),
+            note: String(fd.get('note') || '').trim()
+          });
+          saveState();
+          showToast('Weaver entry added');
+          renderLoomWorkspace();
+          if (window.lucide) lucide.createIcons();
+        });
+
+        container.querySelectorAll('[data-edit-weaver]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const entry = loom.weaverEntries.find((x) => x.id === btn.getAttribute('data-edit-weaver'));
+            if (!entry) return;
+            openModal(`
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900">Edit Weaver Entry</h3>
+                <button id="modal-close-x" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+              </div>
+              <form id="edit-weaver-entry-form" class="space-y-3 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Date</label>
+                    <input name="date" type="date" value="${escapeHtml(entry.date)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Pieces</label>
+                    <input name="pieces" type="number" min="0" value="${num(entry.pieces)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 tabular-nums" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Wage Paid (₹)</label>
+                    <input name="wagePaid" type="number" min="0" value="${num(entry.wagePaid)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Cone (g)</label>
+                    <input name="coneIssuedGrams" type="number" min="0" value="${num(entry.coneIssuedGrams)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 tabular-nums" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Note</label>
+                  <input name="note" type="text" value="${escapeHtml(entry.note || '')}" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold">Update Entry</button>
+              </form>
+            `);
+            document.getElementById('modal-close-x').addEventListener('click', closeModal);
+            document.getElementById('edit-weaver-entry-form').addEventListener('submit', (ev) => {
+              ev.preventDefault();
+              const fd = new FormData(ev.target);
+              entry.date = fd.get('date') || entry.date;
+              entry.pieces = num(fd.get('pieces'));
+              entry.wagePaid = num(fd.get('wagePaid'));
+              entry.coneIssuedGrams = num(fd.get('coneIssuedGrams'));
+              entry.note = String(fd.get('note') || '').trim();
+              saveState();
+              closeModal();
+              showToast('Weaver entry updated');
+              renderLoomWorkspace();
+              if (window.lucide) lucide.createIcons();
+            });
+          });
+        });
+
+        container.querySelectorAll('[data-del-weaver]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-weaver');
+            loom.weaverEntries = loom.weaverEntries.filter((x) => x.id !== id);
+            saveState();
+            renderLoomWorkspace();
+            if (window.lucide) lucide.createIcons();
+          });
+        });
+      }
+
+      function renderProfitStage(container, loom, c) {
+        container.innerHTML = `
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">Profit Tally</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 tabular-nums">
+                ${state.showProfit ? `Margin/pc: ₹${num(loom.shopRate)} − ₹${num(loom.weaverRate)} = ₹${c.marginPerPiece}` : 'Profit Hidden (OFF)'}
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div class="text-[11px] font-semibold text-slate-500">Shop Value</div>
+                <div class="text-lg font-extrabold text-slate-900 tabular-nums">${money(c.revenueForProfit)}</div>
+              </div>
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div class="text-[11px] font-semibold text-slate-500">(-) Weaver Wage</div>
+                <div class="text-lg font-extrabold text-amber-700 tabular-nums">${money(c.wageForProfit)}</div>
+              </div>
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div class="text-[11px] font-semibold text-slate-500">(-) Mechanic / Spare / Achu</div>
+                <div class="text-lg font-extrabold text-rose-700 tabular-nums">${money(c.totalExpenses)}</div>
+              </div>
+              <div class="p-3 rounded-xl border ${!state.showProfit ? 'bg-slate-100 border-slate-200' : (c.netProfit >= 0 ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200')}">
+                <div class="text-[11px] font-semibold ${!state.showProfit ? 'text-slate-500' : (c.netProfit >= 0 ? 'text-emerald-700' : 'text-rose-700')}">= Net Profit</div>
+                <div class="text-xl font-extrabold tabular-nums ${!state.showProfit ? 'text-slate-400 tracking-widest' : (c.netProfit >= 0 ? 'text-emerald-800' : 'text-rose-800')}">${profitText(c.netProfit)}</div>
+              </div>
+            </div>
+          </div>
+
+          <form id="expense-form" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-800">Add Expense (Mechanic / Spare / Achu / Warp)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+              <input name="date" type="date" value="${todayISO()}" required class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+              <select name="category" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+                <option value="Mechanic Wage">Mechanic Wage</option>
+                <option value="Spare / Repair">Spare / Repair</option>
+                <option value="Achu Charge">Achu Charge</option>
+                <option value="Zari Warp">Zari Warp</option>
+                <option value="Other Expense">Other Expense</option>
+              </select>
+              <input name="name" type="text" required placeholder="Item / Spare Name" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+              <input name="amount" type="number" min="0" step="0.5" required placeholder="Amount (₹)" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm tabular-nums" />
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add Expense</span>
+            </button>
+          </form>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-slate-50 text-slate-600 text-[11px] uppercase border-b border-slate-200">
+                  <tr>
+                    <th class="px-3 py-2.5">Date</th>
+                    <th class="px-3 py-2.5">Category</th>
+                    <th class="px-3 py-2.5">Item / Spare</th>
+                    <th class="px-3 py-2.5 text-right">Amount (₹)</th>
+                    <th class="px-3 py-2.5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${loom.expenses.length === 0 ? `<tr><td colspan="5" class="px-4 py-6 text-center text-slate-400 text-xs">No expenses this week</td></tr>` : ''}
+                  ${loom.expenses.map((e) => `
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2.5 whitespace-nowrap text-slate-600">${escapeHtml(e.date)}</td>
+                      <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">${escapeHtml(e.category)}</span></td>
+                      <td class="px-3 py-2.5 font-medium text-slate-800">${escapeHtml(e.name)}</td>
+                      <td class="px-3 py-2.5 text-right font-bold text-rose-700 tabular-nums">${money(e.amount)}</td>
+                      <td class="px-3 py-2.5 text-right whitespace-nowrap">
+                        <button data-edit-exp="${escapeHtml(e.id)}" title="Edit" class="p-1.5 rounded-lg hover:bg-indigo-50 text-slate-500 hover:text-indigo-600 transition">
+                          <i data-lucide="edit-2" class="w-4 h-4"></i>
+                        </button>
+                        <button data-del-exp="${escapeHtml(e.id)}" title="Delete" class="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition">
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('expense-form').addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const fd = new FormData(ev.target);
+          loom.expenses.push({
+            id: createId('ex'),
+            date: fd.get('date') || todayISO(),
+            category: String(fd.get('category') || 'Other Expense'),
+            name: String(fd.get('name') || '').trim(),
+            amount: num(fd.get('amount'))
+          });
+          saveState();
+          showToast('Expense added');
+          renderLoomWorkspace();
+          if (window.lucide) lucide.createIcons();
+        });
+
+        container.querySelectorAll('[data-edit-exp]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const entry = loom.expenses.find((x) => x.id === btn.getAttribute('data-edit-exp'));
+            if (!entry) return;
+            openModal(`
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900">Edit Expense</h3>
+                <button id="modal-close-x" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+              </div>
+              <form id="edit-exp-form" class="space-y-3 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Date</label>
+                    <input name="date" type="date" value="${escapeHtml(entry.date)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Category</label>
+                    <select name="category" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                      ${['Mechanic Wage', 'Spare / Repair', 'Achu Charge', 'Zari Warp', 'Other Expense'].map((cat) => `<option value="${cat}" ${entry.category === cat ? 'selected' : ''}>${cat}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Item / Spare</label>
+                    <input name="name" type="text" value="${escapeHtml(entry.name)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (₹)</label>
+                    <input name="amount" type="number" min="0" step="0.5" value="${num(entry.amount)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 tabular-nums" />
+                  </div>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold">Update Expense</button>
+              </form>
+            `);
+            document.getElementById('modal-close-x').addEventListener('click', closeModal);
+            document.getElementById('edit-exp-form').addEventListener('submit', (ev) => {
+              ev.preventDefault();
+              const fd = new FormData(ev.target);
+              entry.date = fd.get('date') || entry.date;
+              entry.category = String(fd.get('category') || entry.category);
+              entry.name = String(fd.get('name') || '').trim();
+              entry.amount = num(fd.get('amount'));
+              saveState();
+              closeModal();
+              showToast('Expense updated');
+              renderLoomWorkspace();
+              if (window.lucide) lucide.createIcons();
+            });
+          });
+        });
+
+        container.querySelectorAll('[data-del-exp]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-exp');
+            loom.expenses = loom.expenses.filter((x) => x.id !== id);
+            saveState();
+            renderLoomWorkspace();
+            if (window.lucide) lucide.createIcons();
+          });
+        });
+      }
+
+      function renderNotesStage(container, loom) {
+        const notes = loom.notes || [];
+        container.innerHTML = `
+          <form id="note-form" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+              <i data-lucide="sticky-note" class="w-4 h-4 text-indigo-600"></i>
+              <span>Add Note for ${escapeHtml(loom.name)}</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+              <input name="date" type="date" value="${todayISO()}" required class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+              <textarea name="text" rows="2" required placeholder="Write loom details, repair reminders, beam change date, or special notes..." class="sm:col-span-3 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Save Note</span>
+            </button>
+          </form>
+
+          <div class="space-y-2.5">
+            ${notes.length === 0 ? `<div class="bg-white p-8 rounded-2xl border border-dashed border-slate-300 text-center text-xs text-slate-400">No notes saved for ${escapeHtml(loom.name)} yet.</div>` : ''}
+            ${notes.slice().reverse().map((n) => `
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-start justify-between gap-3">
+                <div class="space-y-1 min-w-0">
+                  <div class="text-[11px] font-semibold text-indigo-600">${escapeHtml(n.date)}</div>
+                  <p class="text-sm text-slate-800 whitespace-pre-wrap break-words">${escapeHtml(n.text)}</p>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button data-edit-note="${escapeHtml(n.id)}" title="Edit" class="p-1.5 rounded-lg hover:bg-indigo-50 text-slate-400 hover:text-indigo-600 transition">
+                    <i data-lucide="edit-2" class="w-4 h-4"></i>
+                  </button>
+                  <button data-del-note="${escapeHtml(n.id)}" title="Delete" class="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        document.getElementById('note-form').addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const fd = new FormData(ev.target);
+          loom.notes.push({
+            id: createId('nt'),
+            date: fd.get('date') || todayISO(),
+            text: String(fd.get('text') || '').trim()
+          });
+          saveState();
+          showToast('Note saved');
+          renderLoomWorkspace();
+          if (window.lucide) lucide.createIcons();
+        });
+
+        container.querySelectorAll('[data-edit-note]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const note = loom.notes.find((x) => x.id === btn.getAttribute('data-edit-note'));
+            if (!note) return;
+            openModal(`
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900">Edit Note</h3>
+                <button id="modal-close-x" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+              </div>
+              <form id="edit-note-form" class="space-y-3 text-sm">
+                <input name="date" type="date" value="${escapeHtml(note.date)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                <textarea name="text" rows="4" required class="w-full px-3 py-2 rounded-xl border border-slate-300">${escapeHtml(note.text)}</textarea>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold">Update Note</button>
+              </form>
+            `);
+            document.getElementById('modal-close-x').addEventListener('click', closeModal);
+            document.getElementById('edit-note-form').addEventListener('submit', (ev) => {
+              ev.preventDefault();
+              const fd = new FormData(ev.target);
+              note.date = fd.get('date') || note.date;
+              note.text = String(fd.get('text') || '').trim();
+              saveState();
+              closeModal();
+              showToast('Note updated');
+              renderLoomWorkspace();
+              if (window.lucide) lucide.createIcons();
+            });
+          });
+        });
+
+        container.querySelectorAll('[data-del-note]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-note');
+            loom.notes = loom.notes.filter((x) => x.id !== id);
+            saveState();
+            renderLoomWorkspace();
+            if (window.lucide) lucide.createIcons();
+          });
+        });
+      }
+
+      function renderDeliveryNote() {
+        const dn = state.deliveryNote;
+        document.getElementById('dn-company-name').textContent = state.settings.companyName || 'Sivasakthi Powerloom';
+        document.getElementById('dn-company-address').textContent = state.settings.address || '';
+        document.getElementById('dn-company-phone').textContent = state.settings.phone ? ('Phone: ' + state.settings.phone) : '';
+        document.getElementById('dn-date-input').value = dn.date || todayISO();
+        document.getElementById('dn-no-input').value = dn.no || 'DN-001';
+        document.getElementById('dn-to-input').value = dn.to || '';
+        document.getElementById('dn-note-input').value = dn.note || '';
+
+        let grandTotal = 0;
+        const container = document.getElementById('dn-looms-container');
+        container.innerHTML = state.looms.map((l) => {
+          const batches = dn.batches[l.id] || [];
+          const loomSum = batches.reduce((s, v) => s + num(v), 0);
+          grandTotal += loomSum;
+          return `
+            <div class="border border-slate-200 rounded-xl p-3 sm:p-4 bg-white space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-bold text-sm text-slate-900">${escapeHtml(l.name)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(l.design)} #${escapeHtml(l.cardNo)})</span></div>
+                <div class="text-xs sm:text-sm font-bold text-indigo-700 tabular-nums">Loom Total: ${loomSum}</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${batches.map((b, idx) => `
+                  <div class="inline-flex items-center gap-1 bg-slate-100 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-800">
+                    <span class="text-slate-500">#${idx + 1}:</span>
+                    <span class="tabular-nums font-bold">${num(b)}</span>
+                    <button data-dn-rm="${escapeHtml(l.id)}:${idx}" class="ml-1 text-slate-400 hover:text-rose-600 no-print">×</button>
+                  </div>
+                `).join('')}
+                ${batches.length === 0 ? `<span class="text-xs text-slate-400">No bundles added</span>` : ''}
+              </div>
+              <div class="flex items-center gap-2 pt-1 no-print">
+                <input type="number" min="1" data-dn-input="${escapeHtml(l.id)}" placeholder="Piece count (e.g. 25)" class="w-44 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button data-dn-add="${escapeHtml(l.id)}" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">+ Add</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('dn-grand-total').textContent = grandTotal;
+
+        container.querySelectorAll('[data-dn-add]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const lid = btn.getAttribute('data-dn-add');
+            const inp = container.querySelector(`[data-dn-input="${lid}"]`);
+            const val = num(inp && inp.value);
+            if (val <= 0) return;
+            if (!state.deliveryNote.batches[lid]) state.deliveryNote.batches[lid] = [];
+            state.deliveryNote.batches[lid].push(val);
+            saveState();
+            renderDeliveryNote();
+            if (window.lucide) lucide.createIcons();
+          });
+        });
+
+        container.querySelectorAll('[data-dn-rm]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const [lid, idxStr] = btn.getAttribute('data-dn-rm').split(':');
+            const idx = Number(idxStr);
+            if (Array.isArray(state.deliveryNote.batches[lid])) {
+              state.deliveryNote.batches[lid].splice(idx, 1);
+              saveState();
+              renderDeliveryNote();
+              if (window.lucide) lucide.createIcons();
+            }
+          });
+        });
+      }
+
+      function downloadDeliveryNoteSlip() {
+        const dn = state.deliveryNote;
+        const logoSrc = getLogoSrc();
+        const cName = escapeHtml(state.settings.companyName || 'Sivasakthi Powerloom');
+        const addr = escapeHtml(state.settings.address || '');
+        const phone = state.settings.phone ? 'Phone: ' + escapeHtml(state.settings.phone) : '';
+
+        let grandTotal = 0;
+        const rowsHtml = state.looms.map((l) => {
+          const batches = dn.batches[l.id] || [];
+          const sum = batches.reduce((s, v) => s + num(v), 0);
+          grandTotal += sum;
+          const bStr = batches.length > 0 ? batches.map((b, i) => `#${i + 1}: ${num(b)}`).join('  |  ') : '-';
+          return `
+            <tr>
+              <td style="padding:10px 12px;border:1px solid #cbd5e1;font-weight:700;">${escapeHtml(l.name)}<br/><span style="font-size:11px;font-weight:400;color:#64748b;">${escapeHtml(l.design)} #${escapeHtml(l.cardNo)}</span></td>
+              <td style="padding:10px 12px;border:1px solid #cbd5e1;font-size:13px;">${escapeHtml(bStr)}</td>
+              <td style="padding:10px 12px;border:1px solid #cbd5e1;text-align:right;font-weight:800;font-size:15px;">${sum}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const docHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>Delivery Note ${escapeHtml(dn.no || 'DN-001')} - ${cName}</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;}
+  body{font-family:Inter,Arial,sans-serif;background:#f1f5f9;margin:0;padding:16px;color:#0f172a;}
+  .toolbar{max-width:800px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:8px;}
+  .btn{background:#312e81;color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px;}
+  .sheet{width:100%;max-width:800px;margin:0 auto;background:#fff;border:1.5px solid #1e293b;border-radius:12px;padding:24px;overflow:hidden;}
+  .dn-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0f172a;padding-bottom:16px;margin-bottom:16px;gap:14px;}
+  .dn-brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 260px;}
+  .dn-logo{width:56px;height:56px;border-radius:12px;object-fit:cover;border:1px solid #cbd5e1;flex-shrink:0;}
+  .dn-title{margin:0;font-size:21px;line-height:1.2;font-weight:800;word-break:break-word;}
+  .dn-sub{font-size:13px;color:#475569;margin-top:3px;}
+  .dn-meta{text-align:right;flex:0 0 auto;margin-left:auto;}
+  .dn-badge{display:inline-block;background:#0f172a;color:#fff;font-size:11px;font-weight:800;padding:5px 12px;border-radius:6px;letter-spacing:1px;white-space:nowrap;}
+  .dn-line{font-size:13px;margin-top:7px;white-space:nowrap;}
+  @media (max-width:520px){
+    body{padding:10px;}
+    .sheet{padding:16px;}
+    .dn-meta{width:100%;text-align:left;margin-left:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px dashed #cbd5e1;}
+    .dn-line{margin-top:0;}
+  }
+  @media print{
+    body{background:#fff;padding:0;}
+    .toolbar{display:none!important;}
+    .sheet{border:1px solid #000;border-radius:0;padding:20px;max-width:100%;width:100%;}
+    .dn-meta{width:auto;text-align:right;margin-left:auto;border-top:none;padding-top:0;display:block;}
+    .dn-line{margin-top:6px;}
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+  <div class="sheet">
+    <div class="dn-header">
+      <div class="dn-brand">
+        <img class="dn-logo" src="${logoSrc}" alt="Logo" />
+        <div style="min-width:0;">
+          <h1 class="dn-title">${cName}</h1>
+          <div class="dn-sub">${addr}</div>
+          <div class="dn-sub" style="white-space:nowrap;">${phone}</div>
+        </div>
+      </div>
+      <div class="dn-meta">
+        <div class="dn-badge">DELIVERY NOTE</div>
+        <div class="dn-line"><strong>Date:</strong> ${escapeHtml(dn.date || todayISO())}</div>
+        <div class="dn-line"><strong>No:</strong> ${escapeHtml(dn.no || 'DN-001')}</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px 14px;margin-bottom:18px;font-size:13px;">
+      <div><strong>To (Shop):</strong> ${escapeHtml(dn.to || '-')}</div>
+      <div><strong>Note:</strong> ${escapeHtml(dn.note || '-')}</div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;margin-bottom:18px;">
+      <thead>
+        <tr style="background:#f1f5f9;">
+          <th style="padding:10px 12px;border:1px solid #cbd5e1;text-align:left;font-size:12px;text-transform:uppercase;">Loom</th>
+          <th style="padding:10px 12px;border:1px solid #cbd5e1;text-align:left;font-size:12px;text-transform:uppercase;">Piece Bundles</th>
+          <th style="padding:10px 12px;border:1px solid #cbd5e1;text-align:right;font-size:12px;text-transform:uppercase;">Total Pcs</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+      <tfoot>
+        <tr style="background:#eef2ff;">
+          <td colspan="2" style="padding:12px;border:1px solid #c7d2fe;font-weight:800;color:#1e1b4b;font-size:15px;">Grand Total Pieces (All Looms)</td>
+          <td style="padding:12px;border:1px solid #c7d2fe;text-align:right;font-weight:900;color:#312e81;font-size:20px;">${grandTotal}</td>
+        </tr>
+      </tfoot>
+    </table>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:44px;">
+      <div>
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#334155;">Receiver Signature</div>
+        <div style="border-bottom:1px dashed #64748b;height:36px;"></div>
+        <div style="font-size:11px;color:#64748b;margin-top:4px;">Name / Shop Stamp</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#334155;">Authorized Verification</div>
+        <div style="border-bottom:1px dashed #64748b;height:36px;"></div>
+        <div style="font-size:11px;color:#64748b;margin-top:4px;">Signature &amp; Date</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:30px;padding-top:14px;border-top:1px solid #e2e8f0;font-size:12px;font-weight:800;letter-spacing:3px;color:#312e81;">
+      CRAFTING QUALITY. WEAVING TRUST.
+    </div>
+  </div>
+</body>
+</html>`;
+
+        const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Delivery_Note_${(dn.no || 'DN-001').replace(/[^a-zA-Z0-9_-]/g, '_')}.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Delivery Note slip downloaded! Open it in Chrome to Print / Save as PDF.');
+      }
+
+      function renderHistory() {
+        const list = document.getElementById('history-list');
+        if (!state.history || state.history.length === 0) {
+          list.innerHTML = `
+            <div class="bg-white p-8 rounded-2xl border border-dashed border-slate-300 text-center space-y-2">
+              <i data-lucide="archive" class="w-8 h-8 text-slate-300 mx-auto"></i>
+              <p class="text-sm font-semibold text-slate-600">No closed weeks yet</p>
+              <p class="text-xs text-slate-400">Click "Close Week" on the Dashboard to lock and archive the current week.</p>
+            </div>
+          `;
+          return;
+        }
+
+        list.innerHTML = state.history.slice().reverse().map((w) => `
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="text-sm sm:text-base font-bold text-slate-900">Week #${w.weekNo}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Completed</span>
+              </div>
+              <p class="text-xs text-slate-500">${escapeHtml(w.startDate)} → ${escapeHtml(w.closedDate)} · ${w.loomsSnapshot.length} looms · DN: ${escapeHtml(w.deliveryNo || '-')}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+              <div class="tabular-nums"><span class="text-slate-400">Pcs:</span> <strong>${w.totals.pieces}</strong></div>
+              <div class="tabular-nums"><span class="text-slate-400">Profit:</span> <strong class="${!state.showProfit ? 'text-slate-400' : (w.totals.profit >= 0 ? 'text-emerald-700' : 'text-rose-700')}">${profitText(w.totals.profit)}</strong></div>
+              <button data-view-week="${w.weekNo}" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">View</button>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-view-week]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const wno = Number(btn.getAttribute('data-view-week'));
+            const w = state.history.find((x) => x.weekNo === wno);
+            if (!w) return;
+            openModal(`
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900">Week #${w.weekNo} — Completed</h3>
+                <button id="modal-close-x" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+              </div>
+              <p class="text-xs text-slate-500">${escapeHtml(w.startDate)} → ${escapeHtml(w.closedDate)} · DN: ${escapeHtml(w.deliveryNo || '-')}</p>
+              <div class="space-y-2">
+                ${w.loomsSnapshot.map((ls) => `
+                  <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+                    <div>
+                      <div class="font-bold text-slate-800">${escapeHtml(ls.name)} (${escapeHtml(ls.weaverName)})</div>
+                      <div class="text-slate-500">Pcs: ${ls.pieces} · Cone Bal: ${kgText(ls.closingConeGrams)}</div>
+                    </div>
+                    <div class="text-right tabular-nums">
+                      <div class="font-bold ${!state.showProfit ? 'text-slate-400' : (ls.netProfit >= 0 ? 'text-emerald-700' : 'text-rose-700')}">${profitText(ls.netProfit)}</div>
+                      <div class="text-[10px] text-slate-500">Shop Bal: ${money(ls.closingShopBalance)}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `);
+            document.getElementById('modal-close-x').addEventListener('click', closeModal);
+          });
+        });
+      }
+
+      function renderSettings() {
+        document.getElementById('set-company-name').value = state.settings.companyName || '';
+        document.getElementById('set-address').value = state.settings.address || '';
+        document.getElementById('set-phone').value = state.settings.phone || '';
+        document.getElementById('set-default-shop-rate').value = num(state.settings.defaultShopRate);
+        document.getElementById('set-default-cone-grams').value = num(state.settings.defaultConeGrams);
+        document.getElementById('set-backup-email').value = state.settings.backupEmail || '';
+        document.getElementById('set-script-url').value = state.settings.scriptUrl || '';
+        document.getElementById('set-auto-sync').checked = !!state.settings.autoSync;
+        if (state.settings.scriptUrl) {
+          updateSyncBadge(state.settings.lastSynced ? 'Synced' : 'Ready', state.settings.lastSynced ? 'bg-emerald-50 text-emerald-700' : 'bg-indigo-50 text-indigo-700');
+        } else {
+          updateSyncBadge('Not Configured', 'bg-slate-100 text-slate-600');
+        }
+      }
+
+      function openEditLoomModal(loom) {
+        openModal(`
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900">${escapeHtml(loom.name)} — Edit All Details</h3>
+            <button id="modal-close-x" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+          </div>
+          <form id="edit-loom-form" class="space-y-3 text-xs sm:text-sm">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Loom Name</label>
+                <input name="name" value="${escapeHtml(loom.name)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
+                <select name="active" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                  <option value="true" ${loom.active ? 'selected' : ''}>Active</option>
+                  <option value="false" ${!loom.active ? 'selected' : ''}>Inactive</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Shop Name</label>
+                <input name="shopName" value="${escapeHtml(loom.shopName)}" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Weaver Name</label>
+                <input name="weaverName" value="${escapeHtml(loom.weaverName)}" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Design Name</label>
+                <input name="design" value="${escapeHtml(loom.design)}" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Card No</label>
+                <input name="cardNo" value="${escapeHtml(loom.cardNo)}" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Zari Ends</label>
+                <input name="upperWarpEnds" type="number" min="0" value="${num(loom.upperWarpEnds)}" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Zari (m)</label>
+                <input name="upperWarpMeters" type="number" min="0" value="${num(loom.upperWarpMeters)}" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Base Ends</label>
+                <input name="lowerWarpEnds" type="number" min="0" value="${num(loom.lowerWarpEnds)}" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Base (m)</label>
+                <input name="lowerWarpMeters" type="number" min="0" value="${num(loom.lowerWarpMeters)}" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 tabular-nums" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Piece Length</label>
+                <input name="pieceLength" value="${escapeHtml(loom.pieceLength)}" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Target Pieces / Warp</label>
+                <input name="targetPieces" type="number" min="1" value="${num(loom.targetPieces)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 tabular-nums" />
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Shop Rate (₹)</label>
+                <input name="shopRate" type="number" step="0.5" min="0" value="${num(loom.shopRate)}" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Weaver Rate (₹)</label>
+                <input name="weaverRate" type="number" step="0.5" min="0" value="${num(loom.weaverRate)}" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Cone / Pc (g)</label>
+                <input name="conePerPieceGrams" type="number" min="1" value="${num(loom.conePerPieceGrams)}" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 tabular-nums" />
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 pt-1 border-t border-slate-100">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Opening Shop (₹)</label>
+                <input name="openingShopBalance" type="number" step="0.5" value="${num(loom.openingShopBalance)}" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Opening Wage (₹)</label>
+                <input name="openingWeaverBalance" type="number" step="0.5" value="${num(loom.openingWeaverBalance)}" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Opening Cone (g)</label>
+                <input name="openingConeGrams" type="number" value="${num(loom.openingConeGrams)}" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 tabular-nums" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">Save All Changes</button>
+          </form>
+        `);
+        document.getElementById('modal-close-x').addEventListener('click', closeModal);
+        document.getElementById('edit-loom-form').addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const fd = new FormData(ev.target);
+          loom.name = String(fd.get('name') || loom.name).trim();
+          loom.active = fd.get('active') === 'true';
+          loom.shopName = String(fd.get('shopName') || '').trim();
+          loom.weaverName = String(fd.get('weaverName') || '').trim();
+          loom.design = String(fd.get('design') || '').trim();
+          loom.cardNo = String(fd.get('cardNo') || '').trim();
+          loom.upperWarpEnds = num(fd.get('upperWarpEnds'));
+          loom.upperWarpMeters = num(fd.get('upperWarpMeters'));
+          loom.lowerWarpEnds = num(fd.get('lowerWarpEnds'));
+          loom.lowerWarpMeters = num(fd.get('lowerWarpMeters'));
+          loom.pieceLength = String(fd.get('pieceLength') || '').trim();
+          loom.targetPieces = num(fd.get('targetPieces')) || 580;
+          loom.shopRate = num(fd.get('shopRate'));
+          loom.weaverRate = num(fd.get('weaverRate'));
+          loom.conePerPieceGrams = num(fd.get('conePerPieceGrams')) || 110;
+          loom.openingShopBalance = num(fd.get('openingShopBalance'));
+          loom.openingWeaverBalance = num(fd.get('openingWeaverBalance'));
+          loom.openingConeGrams = num(fd.get('openingConeGrams'));
+          saveState();
+          closeModal();
+          showToast('Loom details updated!');
+          renderAll();
+        });
+      }
+
+      function openAddLoomModal() {
+        const nextNum = String(state.looms.length + 1).padStart(2, '0');
+        openModal(`
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900">Add New Loom</h3>
+            <button id="modal-close-x" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+          </div>
+          <form id="add-loom-form" class="space-y-3 text-xs sm:text-sm">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Loom Name</label>
+                <input name="name" value="Loom ${nextNum}" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Shop Name</label>
+                <input name="shopName" value="SSGOPL Shop" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Weaver Name</label>
+                <input name="weaverName" value="Weaver ${state.looms.length + 1}" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Design Name</label>
+                <input name="design" value="Perumal Design" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Shop Rate (₹)</label>
+                <input name="shopRate" type="number" step="0.5" value="${num(state.settings.defaultShopRate)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Weaver Wage (₹)</label>
+                <input name="weaverRate" type="number" step="0.5" value="18" class="w-full px-3 py-2 rounded-xl border border-slate-300 tabular-nums" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">Add Loom</button>
+          </form>
+        `);
+        document.getElementById('modal-close-x').addEventListener('click', closeModal);
+        document.getElementById('add-loom-form').addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const fd = new FormData(ev.target);
+          const id = createId('loom');
+          state.looms.push({
+            id,
+            name: String(fd.get('name') || `Loom ${nextNum}`).trim(),
+            active: true,
+            shopName: String(fd.get('shopName') || '').trim(),
+            weaverName: String(fd.get('weaverName') || '').trim(),
+            design: String(fd.get('design') || 'Perumal Design').trim(),
+            cardNo: '496',
+            upperWarpEnds: 3160,
+            upperWarpMeters: 650,
+            lowerWarpEnds: 2950,
+            lowerWarpMeters: 1100,
+            pieceLength: '2.25m (2m + 6" Patti)',
+            targetPieces: 580,
+            shopRate: num(fd.get('shopRate')) || 45,
+            weaverRate: num(fd.get('weaverRate')) || 18,
+            conePerPieceGrams: num(state.settings.defaultConeGrams) || 110,
+            openingShopBalance: 0,
+            openingWeaverBalance: 0,
+            openingConeGrams: 0,
+            attendance: defaultAttendance(),
+            shopEntries: [],
+            weaverEntries: [],
+            expenses: [],
+            notes: []
+          });
+          state.deliveryNote.batches[id] = [];
+          saveState();
+          closeModal();
+          showToast('New loom added!');
+          renderAll();
+        });
+      }
+
+      function openAmavasaiModal() {
+        openModal(`
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="calendar-off" class="w-4 h-4 text-amber-600"></i> Mark Holiday (All Looms)</h3>
+            <button id="modal-close-x" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+          </div>
+          <p class="text-xs text-slate-600">Select a day this week to mark a shed holiday for every active weaver at once.</p>
+          <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+            ${DAYS.map((d) => `<button data-mark-ama="${d}" class="py-2.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs transition">${d}</button>`).join('')}
+          </div>
+        `);
+        document.getElementById('modal-close-x').addEventListener('click', closeModal);
+        document.querySelectorAll('[data-mark-ama]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const d = btn.getAttribute('data-mark-ama');
+            state.looms.forEach((l) => {
+              if (!l.attendance) l.attendance = defaultAttendance();
+              l.attendance[d] = 'amavasai';
+            });
+            saveState();
+            closeModal();
+            showToast(`Holiday marked on ${d} for all looms!`);
+            renderAll();
+          });
+        });
+      }
+
+      function openCloseWeekModal() {
+        let totPcs = 0, totProfit = 0;
+        const rows = state.looms.map((l) => {
+          const c = calcLoom(l);
+          totPcs += Math.max(c.shopPieces, c.weaverPieces);
+          totProfit += c.netProfit;
+          return `
+            <div class="flex items-center justify-between text-xs py-1.5 border-b border-slate-100 last:border-b-0">
+              <span class="font-semibold text-slate-800">${escapeHtml(l.name)}</span>
+              <span class="tabular-nums text-slate-600">Cone: ${kgText(c.closingConeGrams)} · Shop Bal: ${money(c.shopClosingBalance)}</span>
+            </div>
+          `;
+        }).join('');
+
+        openModal(`
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900">Close Week #${state.currentWeekNo}</h3>
+            <button id="modal-close-x" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+          </div>
+          <p class="text-xs text-slate-600">This week will be locked in Weekly History. Remaining cone, shop, and weaver balances will carry forward automatically to Week #${state.currentWeekNo + 1}.</p>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">${rows}</div>
+          <div class="flex items-center justify-between font-bold text-sm px-1">
+            <span>Total Pcs: ${totPcs}</span>
+            <span class="${!state.showProfit ? 'text-slate-400' : (totProfit >= 0 ? 'text-emerald-700' : 'text-rose-700')}">Profit: ${profitText(totProfit)}</span>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button id="cancel-close-week" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">Cancel</button>
+            <button id="confirm-close-week" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm">Confirm &amp; Close</button>
+          </div>
+        `);
+        document.getElementById('modal-close-x').addEventListener('click', closeModal);
+        document.getElementById('cancel-close-week').addEventListener('click', closeModal);
+        document.getElementById('confirm-close-week').addEventListener('click', () => {
+          const today = todayISO();
+          let sumPieces = 0, sumProfit = 0;
+          const loomsSnapshot = state.looms.map((l) => {
+            const c = calcLoom(l);
+            const pcs = Math.max(c.shopPieces, c.weaverPieces);
+            sumPieces += pcs;
+            sumProfit += c.netProfit;
+            return {
+              id: l.id,
+              name: l.name,
+              weaverName: l.weaverName,
+              pieces: pcs,
+              closingShopBalance: c.shopClosingBalance,
+              closingWeaverBalance: c.weaverClosingBalance,
+              closingConeGrams: c.closingConeGrams,
+              netProfit: c.netProfit
+            };
+          });
+
+          state.history.push({
+            weekNo: state.currentWeekNo,
+            startDate: state.currentWeekStart,
+            closedDate: today,
+            deliveryNo: state.deliveryNote.no,
+            totals: { pieces: sumPieces, profit: sumProfit },
+            loomsSnapshot
+          });
+
+          state.looms.forEach((l) => {
+            const c = calcLoom(l);
+            l.openingShopBalance = c.shopClosingBalance;
+            l.openingWeaverBalance = c.weaverClosingBalance;
+            l.openingConeGrams = c.closingConeGrams;
+            l.attendance = defaultAttendance();
+            l.shopEntries = [];
+            l.weaverEntries = [];
+            l.expenses = [];
+          });
+
+          state.currentWeekNo += 1;
+          state.currentWeekStart = today;
+          state.deliveryNote = {
+            date: today,
+            no: 'DN-' + String(state.currentWeekNo).padStart(3, '0'),
+            to: state.deliveryNote.to || 'SSGOPL Shop',
+            note: 'Ponnadai (2.25m)',
+            batches: Object.fromEntries(state.looms.map((l) => [l.id, []]))
+          };
+
+          saveState();
+          closeModal();
+          showToast(`Week #${state.currentWeekNo - 1} closed! Week #${state.currentWeekNo} started.`);
+          renderAll();
+        });
+      }
+
+      function exportCSV() {
+        const header = ['Week', 'Loom', 'Shop', 'Weaver', 'ShopRate', 'WeaverRate', 'ShopPieces', 'WeaverPieces', 'ConeBalance_kg', 'ShopBalance_INR', 'WeaverBalance_INR', 'Expenses_INR', 'NetProfit_INR'];
+        const rows = [header.join(',')];
+        state.looms.forEach((l) => {
+          const c = calcLoom(l);
+          rows.push([
+            state.currentWeekNo,
+            `"${(l.name || '').replace(/"/g, '""')}"`,
+            `"${(l.shopName || '').replace(/"/g, '""')}"`,
+            `"${(l.weaverName || '').replace(/"/g, '""')}"`,
+            l.shopRate,
+            l.weaverRate,
+            c.shopPieces,
+            c.weaverPieces,
+            (c.closingConeGrams / 1000).toFixed(2),
+            c.shopClosingBalance,
+            c.weaverClosingBalance,
+            c.totalExpenses,
+            state.showProfit ? c.netProfit : ''
+          ].join(','));
+        });
+        const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `sivasakthi_week_${state.currentWeekNo}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Excel (CSV) exported');
+      }
+
+      // Wire events
+      document.querySelectorAll('.nav-tab, .mobile-nav-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchNav(btn.getAttribute('data-nav')));
+      });
+
+      document.querySelectorAll('.stage-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeStage = btn.getAttribute('data-stage');
+          saveState();
+          renderLoomWorkspace();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+
+      document.getElementById('profit-toggle-btn').addEventListener('click', () => {
+        state.showProfit = !state.showProfit;
+        saveState();
+        renderAll();
+        showToast(state.showProfit ? 'Profit visibility: ON' : 'Profit hidden (OFF)', 'info');
+      });
+
+      document.getElementById('open-add-loom-btn').addEventListener('click', openAddLoomModal);
+      document.getElementById('open-close-week-btn').addEventListener('click', openCloseWeekModal);
+      document.getElementById('dash-amavasai-btn').addEventListener('click', openAmavasaiModal);
+      document.getElementById('go-delivery-quick-btn').addEventListener('click', () => switchNav('delivery'));
+
+      document.getElementById('dn-auto-load-btn').addEventListener('click', () => {
+        state.looms.forEach((l) => {
+          state.deliveryNote.batches[l.id] = (l.shopEntries || []).map((e) => num(e.pieces)).filter((p) => p > 0);
+        });
+        saveState();
+        renderDeliveryNote();
+        showToast('Loaded piece bundles from weekly ledger');
+      });
+
+      document.getElementById('dn-download-pdf-btn').addEventListener('click', downloadDeliveryNoteSlip);
+      document.getElementById('dn-print-btn').addEventListener('click', () => {
+        try {
+          window.print();
+          showToast('Opening print dialog — or use "Download PDF / Print Slip" button.', 'info');
+        } catch (e) {
+          downloadDeliveryNoteSlip();
+        }
+      });
+
+      ['dn-date-input', 'dn-no-input', 'dn-to-input', 'dn-note-input'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          const map = { 'dn-date-input': 'date', 'dn-no-input': 'no', 'dn-to-input': 'to', 'dn-note-input': 'note' };
+          state.deliveryNote[map[id]] = e.target.value;
+          saveState();
+        });
+      });
+
+      document.getElementById('save-settings-btn').addEventListener('click', () => {
+        state.settings.companyName = document.getElementById('set-company-name').value.trim() || 'Sivasakthi Powerloom';
+        state.settings.address = document.getElementById('set-address').value.trim();
+        state.settings.phone = document.getElementById('set-phone').value.trim();
+        state.settings.defaultShopRate = num(document.getElementById('set-default-shop-rate').value) || 45;
+        state.settings.defaultConeGrams = num(document.getElementById('set-default-cone-grams').value) || 110;
+        saveState();
+        syncLogoAndBrand();
+        showToast('Settings saved!');
+      });
+
+      document.getElementById('logo-upload-input').addEventListener('change', (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.settings.logoDataUrl = String(reader.result || '');
+          saveState();
+          syncLogoAndBrand();
+          showToast('Custom logo updated!');
+        };
+        reader.readAsDataURL(file);
+        ev.target.value = '';
+      });
+
+      document.getElementById('logo-reset-btn').addEventListener('click', () => {
+        state.settings.logoDataUrl = '';
+        saveState();
+        syncLogoAndBrand();
+        showToast('Reset to default Sivasakthi Powerloom logo');
+      });
+
+      document.getElementById('backup-download-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `sivasakthi_backup_${todayISO()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Full backup downloaded!');
+      });
+
+      document.getElementById('backup-restore-input').addEventListener('change', (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (parsed && Array.isArray(parsed.looms) && parsed.settings) {
+              parsed.looms = parsed.looms.map(normalizeLoom);
+              state = parsed;
+              saveState();
+              renderAll();
+              showToast('Backup restored!');
+            } else {
+              showToast('Invalid backup file', 'error');
+            }
+          } catch (e) {
+            showToast('Could not read file', 'error');
+          }
+        };
+        reader.readAsText(file);
+        ev.target.value = '';
+      });
+
+      document.getElementById('export-csv-btn').addEventListener('click', exportCSV);
+      document.getElementById('export-csv-history-btn').addEventListener('click', exportCSV);
+
+      document.getElementById('save-cloud-settings-btn').addEventListener('click', () => {
+        state.settings.backupEmail = document.getElementById('set-backup-email').value.trim();
+        state.settings.scriptUrl = document.getElementById('set-script-url').value.trim();
+        state.settings.autoSync = document.getElementById('set-auto-sync').checked;
+        saveState(true);
+        renderSettings();
+        showToast('Cloud Sync settings saved!');
+      });
+
+      document.getElementById('cloud-push-btn').addEventListener('click', () => {
+        state.settings.backupEmail = document.getElementById('set-backup-email').value.trim();
+        state.settings.scriptUrl = document.getElementById('set-script-url').value.trim();
+        saveState(true);
+        pushToCloud(false);
+      });
+
+      document.getElementById('cloud-pull-btn').addEventListener('click', () => {
+        state.settings.scriptUrl = document.getElementById('set-script-url').value.trim();
+        saveState(true);
+        pullFromCloud();
+      });
+
+      document.getElementById('copy-apps-script-btn').addEventListener('click', () => {
+        copyTextSafe(getAppsScriptTemplate()).then(() => {
+          showToast('Google Apps Script code copied! Paste in script.google.com');
+        });
+      });
+
+      setInterval(() => {
+        if (state.activeNav === 'dashboard') {
+          const sub = document.getElementById('dash-week-subtitle');
+          if (sub) sub.textContent = formatLiveDateTime();
+        }
+      }, 15000);
+
+      switchNav(state.activeNav || 'dashboard');
+    })();
+  </script>
+</body>
+</html>
